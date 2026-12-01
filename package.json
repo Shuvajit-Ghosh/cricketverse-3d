@@ -1,0 +1,21 @@
+{
+  "name": "cricketverse-3d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive procedural 3D cricket stadium with demo ticket booking, built with Three.js",
+  "author": "Shuvajit-Ghosh",
+  "homepage": "https://github.com/Shuvajit-Ghosh",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "gsap": "^3.12.5",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0"
+  }
+}

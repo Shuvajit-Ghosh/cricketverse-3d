@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#14171c">
+  <title>CricketVerse 3D — Interactive Cricket Stadium & Ticket Booking</title>
+  <meta name="description"
+    content="Explore a 3D cricket stadium, pick your seats, preview the view and book demo tickets.">
+  <link rel="stylesheet" href="/src/styles/main.css">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23c8322f'/%3E%3Cpath d='M11 23V9M16 23V9M21 23V9' stroke='%23f1ece2' stroke-width='2.4'/%3E%3C/svg%3E">
+</head>
+
+<body>
+  <canvas id="c"></canvas>
+  <div id="loader">
+    <div class="lg">CRICKETVERSE <b>3D</b></div>
+    <div class="bar"><i id="bar"></i></div>
+    <p id="msg">Starting…</p>
+  </div>
+  <header class="top glass">
+    <a class="brand" href="#" aria-label="CricketVerse 3D"><svg viewBox="0 0 32 32" width="30" height="30">
+        <circle cx="16" cy="16" r="15" fill="none" stroke="#c8322f" stroke-width="2" />
+        <path d="M11 24V9M16 24V9M21 24V9" stroke="#f1ece2" stroke-width="2" stroke-linecap="round" />
+      </svg><span>CricketVerse<b>3D</b></span></a>
+    <nav id="nav"><button data-view="overview">Stadium</button><button id="nTix">My tickets</button><button
+        id="nSupport">♥ Support</button><button id="nGuide">Guide</button><button id="nInfo"
+        class="m-only">Filters</button></nav>
+    <button id="burger" aria-label="Menu">☰</button>
+  </header>
+  <aside id="info" class="panel glass">
+    <small class="eyebrow">Now exploring</small>
+    <h2 id="venue"></h2>
+    <p id="fixture" class="mut"></p>
+    <div id="stats"></div>
+    <h4>Seat category</h4>
+    <div id="cats"></div>
+    <p class="mut sm">Tap a stand to fly in close, tap seats to add them to your booking. Prices and availability are
+      simulated.</p>
+  </aside>
+  <div id="side">
+    <aside id="seat" class="panel glass hidden"></aside>
+    <aside id="cart" class="panel glass hidden"></aside>
+  </div>
+  <div id="dock" class="glass">
+    <div class="grp"><button data-view="overview">Overview</button><button data-view="aerial">Aerial</button><button
+        data-view="pavilion">Pavilion</button><button data-view="bowler">Bowler’s end</button><button
+        data-view="pitch">Pitch side</button></div>
+    <div class="grp"><button id="zin" aria-label="Zoom in">＋</button><button id="zout"
+        aria-label="Zoom out">－</button><button id="reset">Reset</button></div>
+    <div class="grp"><button data-light="day" class="on">Day</button><button data-light="sunset">Sunset</button><button
+        data-light="night">Night</button></div>
+    <div class="grp"><button id="match" title="Match atmosphere">Match</button><button id="snd"
+        title="Crowd sound">Sound</button>
+      <select id="gfx" aria-label="Graphics quality">
+        <option value="low">Low</option>
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+      </select>
+      <button id="fs">Fullscreen</button>
+    </div>
+  </div>
+  <div id="fpbar" class="glass"><button id="fpPrev" aria-label="Previous seat">◀</button><span
+      id="fpInfo"></span><button id="fpNext" aria-label="Next seat">▶</button><button id="fpBook">Add to
+      booking</button><button id="fpExit" class="gold">Exit (Esc)</button></div>
+  <div id="guide" class="modal hidden">
+    <div class="glass card">
+      <h3>Controls</h3>
+      <ul>
+        <li><b>Drag</b> rotate · <b>Scroll / pinch</b> zoom</li>
+        <li><b>Tap a stand</b> to zoom in, then <b>tap a seat</b> to select it</li>
+        <li><b>Add to booking</b> (up to 6 seats), then <b>Book tickets</b> for a demo 3D ticket</li>
+        <li><b>View from seat</b> opens first-person; drag to look, tap another seat or use ◀ ▶ / arrow keys to switch
+        </li>
+        <li><b>Hover</b> a seat to preview its details</li>
+        <li><b>Esc</b> closes windows or leaves seat view</li>
+      </ul>
+      <p class="mut sm">Graphics adapt automatically; choose Low for slower devices.</p><button data-close
+        class="gold">Got it</button>
+    </div>
+  </div>
+  <div id="tip" class="tip hidden"></div>
+  <div id="checkout" class="modal hidden">
+    <div class="glass card" id="coBody"></div>
+  </div>
+  <div id="tickets" class="modal hidden">
+    <div class="glass card wide" id="tkBody"></div>
+  </div>
+  <div id="support" class="modal hidden">
+    <div class="glass card" id="spBody"></div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
